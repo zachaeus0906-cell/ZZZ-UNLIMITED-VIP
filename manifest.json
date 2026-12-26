@@ -1,17 +1,23 @@
 {
-  "name": "ZZZ-U LIMITED",
+  "name": "ZZZ-U LIMITED VIP",
   "short_name": "ZZZ-U",
-  "description": "ZZZ-U LIMITED AI Trading Bot",
-  "start_url": "./index.html",
+  "description": "ZZZ-U LIMITED VIP Trading Bot - Live Markets",
+  "start_url": "/ZZZ-UNLIMITED/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#ff0000",
+  "background_color": "#07050f",
+  "theme_color": "#07050f",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "logo.png",
+      "src": "IMG-20261226-WA0035.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "IMG-20261226-WA0035.webp",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/webp",
       "purpose": "any maskable"
     }
   ]
