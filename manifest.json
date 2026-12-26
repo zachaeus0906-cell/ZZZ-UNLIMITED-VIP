@@ -1,12 +1,10 @@
 {
   "name": "ZZZ-U LIMITED VIP",
   "short_name": "ZZZ-U",
-  "description": "ZZZ-U LIMITED VIP Trading Bot - Live Markets",
   "start_url": "/ZZZ-UNLIMITED/",
   "display": "standalone",
   "background_color": "#07050f",
   "theme_color": "#07050f",
-  "orientation": "portrait",
   "icons": [
     {
       "src": "IMG-20261226-WA0035.webp",
