@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZZZ-U LIMITED | AI Trading Bot</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{
+    background:#000 url('wallpaper.jpg') no-repeat center center fixed;
+    background-size:cover;
+    color:#fff; min-height:100vh;
+  }
+  body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:0}
+  .wrap{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:20px}
+  .logo{width:100%;border-radius:20px;border:2px solid #ff0000;box-shadow:0 0 30px #ff0000}
+  .card{background:rgba(15,0,0,0.9);border:1px solid #ff0000;border-radius:20px;padding:20px;margin-top:15px;text-align:center;box-shadow:0 0 20px rgba(255,0,0,.4)}
+  h1{font-size:28px;letter-spacing:2px}
+  h1 span{color:#ff0000}
+  .sub{color:#aaa;font-size:12px;letter-spacing:4px;margin:5px 0 15px}
+  input{width:100%;padding:14px;border-radius:12px;border:1px solid #ff0000;background:#000;color:#fff;text-align:center;font-size:16px;outline:none;margin:10px 0}
+  .btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
+  .btn-red{background:linear-gradient(180deg,#ff2a2a,#a00000);color:#fff;box-shadow:0 0 20px #ff0000}
+  .btn-black{background:#111;color:#fff;border:1px solid #ff0000}
+  .btn-green{background:#00c853;color:#fff}
+  .balance{font-size:38px;font-weight:bold;color:#fff}
+  .balance small{color:#ff0000;font-size:14px}
+  .stats{display:flex;gap:10px;margin:15px 0}
+  .stat{flex:1;background:#000;border:1px solid #333;border-radius:12px;padding:10px}
+  .stat b{font-size:20px;display:block}
+  .stat span{font-size:11px;color:#aaa}
+  #historyList{text-align:left;margin-top:10px}
+  .trade-item{background:#000;padding:10px;margin:5px 0;border-radius:10px;display:flex;justify-content:space-between;border-left:3px solid #ff0000;font-size:13px}
+  .footer{font-size:11px;color:#777;margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen">
+    <img src="logo.png" class="logo">
+    <div class="card">
+      <h1>ZZZ-U <span>LIMITED</span></h1>
+      <div class="sub">AI TRADING BOT</div>
+      <p style="font-size:13px;color:#ccc">Enter your license key to unlock</p>
+      <input id="keyInput" type="text" placeholder="ENTER KEY e.g ZZZ-U-2026">
+      <p id="keyMsg" style="font-size:13px;min-height:18px"></p>
+      <button class="btn btn-red" onclick="unlockBot()">🔓 UNLOCK BOT</button>
+      <button class="btn btn-black" onclick="buyKey()">💳 BUY KEY - WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none">
+    <img src="logo.png" class="logo">
+    <div class="card">
+      <p id="welcomeMsg" style="color:#ff4d4d;font-size:13px"></p>
+      <p id="botStatus" style="margin:8px 0">🔴 BOT STOPPED</p>
+      <div class="balance"><small>BALANCE</small><br><span id="balance">$1000.00</span></div>
+
+      <div class="stats">
+        <div class="stat"><b id="wins">0</b><span>WINS</span></div>
+        <div class="stat"><b id="losses">0</b><span>LOSSES</span></div>
+        <div class="stat"><b id="trades">0</b><span>TRADES</span></div>
+      </div>
+
+      <label style="font-size:12px;color:#aaa">STAKE PER TRADE ($)</label>
+      <input id="stakeInput" type="number" value="10">
+
+      <label style="font-size:12px;color:#aaa">PAIR</label>
+      <select id="pairSelect" style="width:100%;padding:12px;border-radius:12px;background:#000;color:#fff;border:1px solid #ff0000;margin:10px 0">
+        <option>Volatility 100</option>
+        <option>Volatility 75</option>
+        <option>EUR/USD</option>
+        <option>GBP/USD</option>
+        <option>BTC/USD</option>
+        <option>XAU/USD</option>
+      </select>
+
+      <button class="btn btn-green" onclick="startBot()">▶ START BOT</button>
+      <button class="btn btn-red" onclick="stopBot()">⏹ STOP BOT</button>
+      <button class="btn btn-black" onclick="placeTrade()">⚡ MANUAL TRADE</button>
+
+      <h3 style="margin-top:18px;text-align:left;font-size:14px">📜 TRADE HISTORY</h3>
+      <div id="historyList"></div>
+      <button class="btn btn-black" onclick="lockBot()">🔒 LOCK / LOGOUT</button>
+    </div>
+    <p class="footer">ZZZ-U LIMITED © 2026 • Demo Mode • Trade Responsibly</p>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
