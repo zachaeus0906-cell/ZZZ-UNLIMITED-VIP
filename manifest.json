@@ -1,8 +1,11 @@
 {
   "name": "ZZZ-U LIMITED VIP",
   "short_name": "ZZZ-U",
-  "start_url": "/ZZZ-UNLIMITED-/",
+  "description": "ZZZ-U LIMITED VIP Trading Bot - Live Markets",
+  "start_url": "https://katlehomafisa139-create.github.io/ZZZ-UNLIMITED-/",
+  "scope": "https://katlehomafisa139-create.github.io/ZZZ-UNLIMITED-/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#07050f",
   "theme_color": "#07050f",
   "icons": [
