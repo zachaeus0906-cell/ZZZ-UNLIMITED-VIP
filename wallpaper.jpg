@@ -1,0 +1,55 @@
+/* === ZZZ-U LIMITED - WALLPAPER + NAME === */
+body {
+  background: #000 url('wallpaper.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* Dark layer so buttons are readable */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* === THE NAME ON WALLPAPER === */
+.brand-name {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.brand-name .big-Z {
+  font-size: 90px;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px #ff0000;
+  text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000;
+  line-height: 1;
+}
+
+.brand-name h1 {
+  font-size: 26px;
+  letter-spacing: 12px;
+  margin-top: 5px;
+  font-weight: 300;
+  color: #fff;
+}
+
+.brand-name p {
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: #ff4d4d;
+  margin-top: 5px;
+}
