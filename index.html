@@ -19,10 +19,13 @@ body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,
 .hero-img{width:265px;height:265px;border-radius:50%;object-fit:cover;border:3px solid #ff0000;box-shadow:0 0 35px #ff0000,0 0 70px #ff0000;background:#000}
 .hero h1{font-size:38px;line-height:1.05;margin:16px 0 4px;letter-spacing:1px}
 .hero p{font-size:11px;letter-spacing:3px;color:#ff8080;margin:0}
+.mode-wrap{display:flex;gap:10px;justify-content:center;margin:12px 0 6px}
+.mode-btn{flex:1;max-width:150px;padding:11px;border-radius:30px;border:2px solid #555;background:#111;color:#fff;font-weight:900;cursor:pointer;letter-spacing:1px}
+.mode-btn.active-demo{background:#00e676!important;color:#000!important;border-color:#00e676!important;box-shadow:0 0 15px #00e676}
+.mode-btn.active-real{background:#ff0000!important;color:#fff!important;border-color:#ff0000!important;box-shadow:0 0 15px #ff0000}
 .controls{display:flex;gap:10px;align-items:center;margin:18px 0}
 .pill-btn{flex:1;background:#0a0a0a;border:2px solid rgba(255,255,255,.8);color:#fff;border-radius:30px;padding:14px;font-weight:800;letter-spacing:2px}
-.stop-btn{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4d4d,#7f0000);border:3px solid rgba(255,255,255,.5);color:#fff;font-weight:900;font-size:22px;box-shadow:0 0 25px #ff0000;flex:none;position:relative}
-.stop-btn span{font-size:22px}
+.stop-btn{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4d4d,#7f0000);border:3px solid rgba(255,255,255,.5);color:#fff;font-weight:900;font-size:22px;box-shadow:0 0 25px #ff0000;flex:none}
 .card{background:rgba(10,10,10,.85);border:2px solid #ff0000;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 0 20px rgba(255,0,0,.35)}
 .card-red{background:linear-gradient(180deg,#1a0000,#000);border:2px solid #ff0000;border-radius:18px;padding:14px;margin:12px 0}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
@@ -47,13 +50,12 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
 <body>
 <div class="app">
 
-<!-- LOCK -->
 <div id="lockScreen">
   <div style="text-align:center;margin:10px 0 16px">
     <img src="IMG-20261226-WA0035.webp" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ff0000;box-shadow:0 0 30px #ff0000">
     <h2 style="margin:10px 0 2px;font-size:26px;letter-spacing:1px">ZZZ-U LIMITED</h2>
-    <span style="font-size:11px;letter-spacing:3px;color:#ff8080">VIP QUANTUM EDITION • DEMO</span>
-    <p style="font-size:11px;color:#aaa">Owner: Zach • DEMO - Not Real Money</p>
+    <span style="font-size:11px;letter-spacing:3px;color:#ff8080">VIP QUANTUM EDITION</span>
+    <p style="font-size:11px;color:#aaa">Owner: Zach • ZZZ-U LIMITED</p>
   </div>
   <div class="card">
     <h3 style="margin:0;color:#ff4d4d">👑 VIP Access Portal</h3>
@@ -70,7 +72,6 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
   </div>
 </div>
 
-<!-- MAIN - LIKE SCREENSHOT -->
 <div id="mainApp" class="hidden">
   <div class="top">
     <img class="mini" src="IMG-20261226-WA0035.webp">
@@ -80,7 +81,13 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
   <div class="hero">
     <img class="hero-img" src="IMG-20261226-WA0035.webp">
     <h1>AGGRESSIVE<br>SCALPER PRO EA</h1>
-    <p>ZZZ-U LIMITED • VIP QUANTUM • DEMO</p>
+    <p>ZZZ-U LIMITED • VIP QUANTUM</p>
+    <!-- DEMO / REAL - THE CIRCLED TEXT YOU WANTED -->
+    <div class="mode-wrap">
+      <button id="demoBtn" class="mode-btn active-demo" onclick="setMode('DEMO')">🎮 DEMO</button>
+      <button id="realBtn" class="mode-btn" onclick="setMode('REAL')">💰 REAL</button>
+    </div>
+    <p id="modeLabel" style="font-size:12px;color:#00e676;letter-spacing:1px">🎮 DEMO MODE - Practice Only, No Real Money</p>
     <p style="margin-top:8px;color:#fff;font-size:12px;letter-spacing:1px">Your Plan: <b id="currentPlan">FREE</b> <span class="badge" id="planBadge">👑 FREE</span></p>
   </div>
 
@@ -99,7 +106,6 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
     <div style="width:44px;height:44px;border-radius:50%;border:2px dashed #ff0000;display:flex;align-items:center;justify-content:center;font-size:22px">+</div><b>Add a new EA</b><span style="font-size:12px;color:#aaa">License key</span>
   </div>
 
-  <!-- RISK MANAGER - NEW -->
   <div class="card-red">
     <h3 style="margin:0;color:#ff4d4d">🛡️ RISK MANAGER</h3>
     <p style="font-size:12px;color:#ccc;margin:6px 0">Never blow your account. Calculate lot before you trade.</p>
@@ -108,10 +114,9 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
     <button class="btn btn-vip" onclick="calcLot()">Calculate Lot Size</button>
     <div id="calcResult" style="text-align:center;font-weight:900;font-size:22px;margin-top:10px;color:#ff4d4d">Lot: 0.10</div>
     <div id="calcDetail" style="text-align:center;font-size:12px;color:#ccc">Risk Amount: R20 • Max Loss if SL hits: R20</div>
-    <div id="riskWarn" style="text-align:center;font-size:12px;color:#ff8080;margin-top:6px">✅ Safe Risk - 2%</div>
+    <div id="riskWarn" style="text-align:center;font-size:12px;color:#00e676;margin-top:6px">✅ Safe Risk - 2%</div>
   </div>
 
-  <!-- CHART SCANNER -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;color:#ff4d4d">📊 CHART SCANNER</h3><span style="font-size:11px;color:#ff8080">LIVE</span></div>
     <label style="display:block;margin-top:10px">Target Instrument</label>
@@ -122,10 +127,10 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
       <option value="FOREXCOM:SPXUSD">T100 (US Tech 100)</option>
       <option value="FX_IDC:GBPUSD">GBP/USD</option>
     </select>
-    <label style="display:block;margin-top:10px">Stake Per Trade ($ - Demo)</label>
+    <label style="display:block;margin-top:10px">Stake Per Trade (<span id="stakeLabel">Demo $</span>)</label>
     <input id="stake" type="number" value="10">
-    <button class="btn btn-black" onclick="trade()">⚡ MANUAL TRADE (DEMO)</button>
-    <div style="font-size:12px;color:#aaa;margin-top:8px">Wins: <b id="wn" style="color:#fff">0</b> | Losses: <b id="ls" style="color:#fff">0</b> | Trades: <b id="tr" style="color:#fff">0</b> • DEMO ONLY</div>
+    <button class="btn btn-black" id="tradeBtn" onclick="trade()">⚡ MANUAL TRADE (DEMO)</button>
+    <div style="font-size:12px;color:#aaa;margin-top:8px">Wins: <b id="wn" style="color:#fff">0</b> | Losses: <b id="ls" style="color:#fff">0</b> | Trades: <b id="tr" style="color:#fff">0</b> • <span id="tradeModeTxt">DEMO ONLY</span></div>
     <div id="feedList" style="margin-top:10px">Connecting to live market servers...</div>
   </div>
 
@@ -140,7 +145,7 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
     <button class="btn btn-black" onclick="buyPlan('VIP')">Upgrade to VIP - R299</button>
     <button class="btn btn-black" onclick="lockBot()">🔒 Lock Bot</button>
   </div>
-  <p style="text-align:center;font-size:11px;color:#777">ZZZ-U LIMITED • Owner: Zach • DEMO - Not Real Money • © 2026</p>
+  <p style="text-align:center;font-size:11px;color:#777">ZZZ-U LIMITED • Owner: Zach • Signals Only - No Auto Trading • © 2026</p>
 </div>
 </div>
 
@@ -149,9 +154,33 @@ label{font-size:12px;font-weight:800;color:#ffb3b3}
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 let running=false, wn=0, ls=0, tr=0;
 let plan = localStorage.getItem('zzzu_plan') || 'FREE';
+let tradeMode = localStorage.getItem('zzzu_mode') || 'DEMO';
 const KEYS = { 'ZZZ-U-FREE':'FREE', 'ZZZ-U-PRO':'PRO', 'ZZZ-U-VIP':'VIP', 'ZZZ-U-2026':'VIP', 'ZZZ-U-DEMO':'FREE' };
 const ADMIN_WHATSAPP = "27600000000"; // ZACH PUT YOUR NUMBER HERE
 function setPlan(p){ plan=p; localStorage.setItem('zzzu_plan',p); document.getElementById('currentPlan').textContent=p; document.getElementById('planBadge').textContent='👑 '+p; }
+function setMode(mode, showAlert){
+  tradeMode=mode; localStorage.setItem('zzzu_mode',mode);
+  const d=document.getElementById('demoBtn'); const r=document.getElementById('realBtn');
+  const label=document.getElementById('modeLabel'); const tradeBtn=document.getElementById('tradeBtn');
+  const stakeLabel=document.getElementById('stakeLabel'); const tradeModeTxt=document.getElementById('tradeModeTxt');
+  d.classList.remove('active-demo'); r.classList.remove('active-real');
+  if(mode==='DEMO'){
+    d.classList.add('active-demo');
+    label.textContent='🎮 DEMO MODE - Practice Only, No Real Money';
+    label.style.color='#00e676';
+    tradeBtn.textContent='⚡ MANUAL TRADE (DEMO)';
+    stakeLabel.textContent='Demo $';
+    tradeModeTxt.textContent='DEMO ONLY';
+  } else {
+    r.classList.add('active-real');
+    label.textContent='💰 REAL MODE - Real Money = Real Risk! Use Risk Manager!';
+    label.style.color='#ff4d4d';
+    tradeBtn.textContent='⚡ PLACE TRADE - REAL (Manual on Broker)';
+    stakeLabel.textContent='Real $';
+    tradeModeTxt.textContent='REAL - Trade manually on your broker';
+    if(showAlert){ alert('⚠️ REAL MODE ON\n\n1. This bot does NOT auto-trade your real broker\n2. You must place trades YOURSELF on MT5 / broker\n3. Use Risk Manager - Max 2% per trade\n4. Never trade what you cannot afford to lose'); }
+  }
+}
 function buyPlan(p){
   if(p==='FREE'){ setPlan('FREE'); document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); scanLive(); loadChart('FX_IDC:EURUSD'); return; }
   const price = p==='PRO' ? 'R149' : 'R299';
@@ -184,9 +213,13 @@ function calcLot(){
   else { w.textContent='🚨 DANGEROUS - '+riskPct+'% can blow account! Lower it!'; w.style.color='#ff1744'; }
 }
 function trade(){
-  if(plan==='FREE' && tr>=1){ alert('FREE plan: 1 demo trade per day. Upgrade to PRO for unlimited!'); return; }
+  if(plan==='FREE' && tr>=1){ alert('FREE plan: 1 trade per day. Upgrade to PRO for unlimited!'); return; }
   let st=parseFloat(document.getElementById('stake').value||10);
-  let win=Math.random()<0.5; // demo only, 50/50 - no fake 65% win
+  if(tradeMode==='REAL'){
+    alert('💰 REAL MODE\n\nDo NOT click here for real money.\n\nGo to your broker / MT5 and place this trade manually using Risk Manager.\n\nStake: $'+st+'\nUse SL + TP from signal above.');
+    return;
+  }
+  let win=Math.random()<0.5;
   tr++; if(win) wn++; else ls++;
   document.getElementById('wn').textContent=wn; document.getElementById('ls').textContent=ls; document.getElementById('tr').textContent=tr;
   alert((win?'✅ WIN +$':'❌ LOSS -$')+ (st*0.85).toFixed(2) + ' (DEMO)');
@@ -213,13 +246,13 @@ async function scanLive(){
     if(running && marketData[sel]){
       const a=marketData[sel]; const bull=a.chg>=0; const dir=bull?'BUY':'SELL'; const atr=a.p*0.0035;
       const sl=bull?a.p-atr:a.p+atr; const tp=bull?a.p+(atr*2):a.p-(atr*2);
-      document.getElementById('liveAlert').innerHTML=`<b style='color:#ff4d4d'>👑 ${a.n} ${dir} SIGNAL ACTIVE</b><br>Entry: <b>${a.p.toFixed(a.d)}</b> | SL: <b style='color:#ff1744'>${sl.toFixed(a.d)}</b> | TP: <b style='color:#00e676'>${tp.toFixed(a.d)}</b><br><small style='color:#aaa'>Check Risk Manager before entering!</small>`;
+      document.getElementById('liveAlert').innerHTML=`<b style='color:#ff4d4d'>👑 ${a.n} ${dir} SIGNAL ACTIVE [${tradeMode}]</b><br>Entry: <b>${a.p.toFixed(a.d)}</b> | SL: <b style='color:#ff1744'>${sl.toFixed(a.d)}</b> | TP: <b style='color:#00e676'>${tp.toFixed(a.d)}</b><br><small style='color:#aaa'>Check Risk Manager before entering!</small>`;
     }
   }catch(e){ document.getElementById('feedList').innerHTML='Feed error, retrying...'; }
 }
 function loadChart(sym){ document.getElementById('tvChart').innerHTML=''; new TradingView.widget({autosize:true,symbol:sym,interval:"5",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",toolbar_bg:"#000",enable_publishing:false,container_id:"tvChart"}); }
 function changeChart(v){ document.getElementById('chartName').innerText=document.getElementById('assetSel').options[document.getElementById('assetSel').selectedIndex].text; loadChart(v); }
-document.addEventListener('DOMContentLoaded',()=>{ setPlan(plan); calcLot(); });
+document.addEventListener('DOMContentLoaded',()=>{ setPlan(plan); setMode(tradeMode,false); calcLot(); });
 </script>
 </body>
 </html>
