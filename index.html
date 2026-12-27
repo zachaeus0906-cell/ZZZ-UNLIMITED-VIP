@@ -3,8 +3,6 @@
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07050f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ZZZ-U LIMITED">
 <title>ZZZ-U LIMITED VIP</title>
 <link rel="icon" type="image/png" href="IMG-20261226-WA0035.webp">
 <link rel="apple-touch-icon" href="IMG-20261226-WA0035.webp">
@@ -18,6 +16,7 @@ body{margin:0;background:linear-gradient(rgba(7,5,15,0.68),rgba(7,5,15,0.82)),ur
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;letter-spacing:0.8px;cursor:pointer;margin-top:10px;transition:0.2s}
 .btn-vip{background:linear-gradient(135deg,#ff0000 0%,#a00000 50%,#ff4d4d 100%);color:#fff;box-shadow:0 0 20px rgba(255,0,0,0.45)}
 .btn-stop{background:linear-gradient(90deg,#dc2626,#991b1b);color:#fff}
+.btn-black{background:#111;color:#fff;border:1px solid #ff0000}
 input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #ff0000;background:rgba(12,7,24,0.9);color:#fff;font-weight:600;box-sizing:border-box}
 .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;background:linear-gradient(90deg,rgba(255,0,0,0.2),rgba(255,0,0,0.25));border:1px solid #ff0000;color:#fff}
 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,0,0,0.2);font-size:14px}
@@ -26,33 +25,40 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
 .logo-ring{width:84px;height:84px;margin:0 auto 8px auto;border-radius:50%;overflow:hidden;border:2px solid #ff0000;box-shadow:0 0 25px rgba(255,0,0,0.75)}
 .logo-ring img{width:100%;height:100%;object-fit:cover}
 .chart-box{background:#000;border:1px solid #ff0000;border-radius:16px;overflow:hidden;margin-top:12px}
+.plan{background:#fff;color:#000;border-radius:14px;padding:14px;margin-bottom:10px;text-align:left}
+.plan h3{margin:0;color:#000}.plan .price{font-size:22px;font-weight:900;color:#d60000;margin:6px 0}.plan ul{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="app">
   <div style="text-align:center;margin-bottom:16px">
-    <div class="logo-ring">
-      <img src="IMG-20261226-WA0035.webp" alt="ZZZ-U LIMITED">
-    </div>
+    <div class="logo-ring"><img src="IMG-20261226-WA0035.webp" alt="ZZZ-U LIMITED"></div>
     <h2 class="gold" style="margin:2px 0;font-size:24px">ZZZ-U LIMITED</h2>
     <span class="purple-glow" style="font-size:11px;font-weight:700;letter-spacing:2px">VIP QUANTUM EDITION</span>
+    <p style="font-size:11px;color:#aaa">Owner: Zach • ZZZ-U LIMITED • DEMO - Not Real Money</p>
   </div>
+
   <div id="lockScreen" class="card">
     <h3 style="margin-top:0;color:#ff4d4d">👑 VIP Access Portal</h3>
     <p style="color:#cbd5e1;font-size:13px">Enter your private ZZZ-U Master Key to unlock live markets & bot execution.</p>
     <input id="keyInput" type="password" placeholder="Enter VIP Key">
     <button class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
-    <p style="font-size:11px;color:#777;margin-top:8px">Demo Key: ZZZ-U-2026</p>
+    <button class="btn btn-black" onclick="buyPlan('FREE')">Try FREE - No Key Needed</button>
+    <p id="lockError" style="color:#ff8080;font-size:12px;min-height:16px"></p>
+    <h3 style="color:#fff;margin-top:16px">💎 SUBSCRIPTIONS</h3>
+    <div class="plan"><h3>FREE</h3><div class="price">R0 / month</div><ul><li>Live Chart</li><li>1 Signal / Day</li><li>Demo Balance</li></ul><button class="btn btn-black" onclick="buyPlan('FREE')">Choose Free</button></div>
+    <div class="plan" style="border:3px solid #ff0000"><h3>PRO 🔥</h3><div class="price">R149 / month</div><ul><li>Unlimited Signals</li><li>All Pairs</li><li>Key Included</li></ul><button class="btn btn-vip" onclick="buyPlan('PRO')">Buy PRO - R149</button></div>
+    <div class="plan"><h3>VIP 👑</h3><div class="price">R299 / month</div><ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup + Key</li></ul><button class="btn btn-black" onclick="buyPlan('VIP')">Buy VIP - R299</button></div>
+    <p style="font-size:11px;color:#aaa;text-align:center">After payment, send proof to admin on WhatsApp to get your key.</p>
   </div>
+
   <div id="mainApp" class="hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div style="color:#ff8080;font-size:11px;font-weight:700">ENGINE STATUS</div>
-          <div id="statusTxt" style="font-weight:800;color:#ef4444;margin-top:3px">● STANDBY</div>
-        </div>
-        <span class="badge">👑 VIP ELITE</span>
+        <div><div style="color:#ff8080;font-size:11px;font-weight:700">ENGINE STATUS</div><div id="statusTxt" style="font-weight:800;color:#ef4444;margin-top:3px">● STANDBY</div></div>
+        <span class="badge" id="planBadge">👑 FREE</span>
       </div>
+      <div style="font-size:12px;color:#aaa;margin-top:8px">Your Plan: <b id="currentPlan" style="color:#fff">FREE</b> • DEMO BALANCE</div>
       <div style="font-size:36px;font-weight:900;margin:10px 0" id="bal">$1000.00</div>
       <div style="font-size:12px;color:#aaa">Wins: <b id="wn">0</b> | Losses: <b id="ls">0</b> | Trades: <b id="tr">0</b></div>
       <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE ZZZ-U BOT</button>
@@ -83,113 +89,83 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
       <label style="font-size:12px;color:#ffb3b3;display:block;margin-top:10px">Stake Per Trade ($)</label>
       <input id="stake" type="number" value="10">
     </div>
+    <div class="card">
+      <h4 style="margin:0 0 8px 0;color:#ff4d4d">💎 UPGRADE PLAN</h4>
+      <button class="btn btn-vip" onclick="buyPlan('PRO')">Upgrade to PRO - R149</button>
+      <button class="btn btn-black" onclick="buyPlan('VIP')">Upgrade to VIP - R299</button>
+      <button class="btn btn-black" onclick="lockBot()">🔒 Lock Bot</button>
+    </div>
   </div>
 </div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 let running = false;
 let bal = 1000, wn = 0, ls = 0, tr = 0;
-function unlock() {
-  if(document.getElementById('keyInput').value.trim().toUpperCase() === 'ZZZ-U-2026' || document.getElementById('keyInput').value.trim().toUpperCase() === 'ZZZ-U-VIP' || document.getElementById('keyInput').value.trim().toUpperCase() === 'ZZZ-U-DEMO') {
-    document.getElementById('lockScreen').classList.add('hidden');
-    document.getElementById('mainApp').classList.remove('hidden');
-    scanLive();
-    loadChart('FX_IDC:EURUSD');
-    setInterval(scanLive, 20000);
-  } else {
-    alert('Access Denied: Invalid VIP License Key');
-  }
+let plan = localStorage.getItem('zzzu_plan') || 'FREE';
+const KEYS = { 'ZZZ-U-FREE':'FREE', 'ZZZ-U-PRO':'PRO', 'ZZZ-U-VIP':'VIP', 'ZZZ-U-2026':'VIP', 'ZZZ-U-DEMO':'FREE' };
+const ADMIN_WHATSAPP = "27600000000"; // <-- ZACH PUT YOUR NUMBER HERE, e.g. 27712345678, NO +
+
+function setPlan(p){ plan=p; localStorage.setItem('zzzu_plan',p); document.getElementById('currentPlan').textContent=p; document.getElementById('planBadge').textContent='👑 '+p; }
+function buyPlan(p){
+  if(p==='FREE'){ setPlan('FREE'); document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); scanLive(); loadChart('FX_IDC:EURUSD'); return; }
+  const price = p==='PRO' ? 'R149' : 'R299';
+  const msg = encodeURIComponent('Hi Zach! I want to buy ZZZ-U '+p+' ('+price+'/month). Please send me my KEY. I have proof of payment.');
+  if(confirm('You chose '+p+' - '+price+'\n\nSend proof to admin on WhatsApp to get KEY.\n\nOpen WhatsApp now?')){ window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg,'_blank'); }
 }
+function unlock() {
+  const v = document.getElementById('keyInput').value.trim().toUpperCase();
+  if(KEYS[v]){ setPlan(KEYS[v]); document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); scanLive(); loadChart('FX_IDC:EURUSD'); setInterval(scanLive, 20000); }
+  else { document.getElementById('lockError').textContent = '❌ Wrong key! Buy a plan below to get key.'; }
+}
+function lockBot(){ document.getElementById('lockScreen').classList.remove('hidden'); document.getElementById('mainApp').classList.add('hidden'); }
 function toggleBot() {
   running = !running;
-  const s = document.getElementById('statusTxt');
-  const b = document.getElementById('toggleBtn');
-  const a = document.getElementById('liveAlert');
-  if(running) {
-    s.innerText = '● LIVE (SCANNING MARKETS)';
-    s.style.color = '#ff4d4d';
-    b.innerText = 'STOP ENGINE';
-    b.className = 'btn btn-stop';
-    a.classList.remove('hidden');
-    scanLive();
-  } else {
-    s.innerText = '● STANDBY';
-    s.style.color = '#ef4444';
-    b.innerText = 'ACTIVATE ZZZ-U BOT';
-    b.className = 'btn btn-vip';
-    a.classList.add('hidden');
-  }
+  const s = document.getElementById('statusTxt'); const b = document.getElementById('toggleBtn'); const a = document.getElementById('liveAlert');
+  if(running){ s.innerText='● LIVE (SCANNING MARKETS)'; s.style.color='#ff4d4d'; b.innerText='STOP ENGINE'; b.className='btn btn-stop'; a.classList.remove('hidden'); scanLive(); }
+  else { s.innerText='● STANDBY'; s.style.color='#ef4444'; b.innerText='ACTIVATE ZZZ-U BOT'; b.className='btn btn-vip'; a.classList.add('hidden'); }
 }
 function trade(){
+  if(plan==='FREE' && tr>=1){ alert('FREE plan: 1 trade per day. Upgrade to PRO for unlimited!'); return; }
   let st = parseFloat(document.getElementById('stake').value || 10);
   let win = Math.random() < 0.65;
   let pf = win ? st*0.85 : -st;
   bal += pf; tr++; if(win) wn++; else ls++;
   document.getElementById('bal').innerText = '$' + bal.toFixed(2);
-  document.getElementById('wn').innerText = wn;
-  document.getElementById('ls').innerText = ls;
-  document.getElementById('tr').innerText = tr;
+  document.getElementById('wn').innerText = wn; document.getElementById('ls').innerText = ls; document.getElementById('tr').innerText = tr;
 }
 async function scanLive() {
   const sel = document.getElementById('assetSel').value;
   let marketData = {};
   try {
-    const cgUrl = "https://api.coingecko." + "com/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true";
-    const cgRes = await fetch(cgUrl);
+    const cgRes = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true");
     const cg = await cgRes.json();
-    const xauPrice = cg['pax-gold'].usd;
-    const xauChg = cg['pax-gold'].usd_24h_change || 0;
-    const btcPrice = cg['bitcoin'].usd;
-    const btcChg = cg['bitcoin'].usd_24h_change || 0;
-    const ethChg = cg['ethereum'].usd_24h_change || 0;
-    marketData['OANDA:XAUUSD'] = { n: 'XAUUSD (Gold)', p: xauPrice, chg: xauChg, d: 2 };
-    marketData['BITSTAMP:BTCUSD'] = { n: 'Bitcoin (BTC)', p: btcPrice, chg: btcChg, d: 2 };
-    const fxUrl = "https://open.er-api." + "com/v6/latest/EUR";
-    const fxRes = await fetch(fxUrl);
+    marketData['OANDA:XAUUSD'] = { n:'XAUUSD (Gold)', p:cg['pax-gold'].usd, chg:cg['pax-gold'].usd_24h_change||0, d:2 };
+    marketData['BITSTAMP:BTCUSD'] = { n:'Bitcoin (BTC)', p:cg['bitcoin'].usd, chg:cg['bitcoin'].usd_24h_change||0, d:2 };
+    const fxRes = await fetch("https://open.er-api.com/v6/latest/EUR");
     const fx = await fxRes.json();
     const eurPrice = fx.rates.USD;
-    marketData['FX_IDC:EURUSD'] = { n: 'EUR/USD', p: eurPrice, chg: 0.14, d: 5 };
-    const t100Price = 21480.00 + (ethChg * 38.0);
-    marketData['FOREXCOM:SPXUSD'] = { n: 'T100 (US Tech 100)', p: t100Price, chg: ethChg, d: 2 };
-    marketData['FX_IDC:GBPUSD'] = { n: 'GBP/USD', p: eurPrice * 0.86, chg: 0.10, d: 5 };
-    let out = '';
-    for (let k of ['FOREXCOM:SPXUSD','OANDA:XAUUSD','FX_IDC:EURUSD','BITSTAMP:BTCUSD']) {
-      const m = marketData[k];
-      const bull = m.chg >= 0;
-      const st = bull ? 'BULLISH' : 'BEARISH';
-      const clr = bull ? '#ff4d4d' : '#f43f5e';
-      out += `<div class='row'><span><b style='color:#fff'>${m.n}</b><br><small style='color:#ff8080'>${m.p.toFixed(m.d)} (${bull?'+':''}${m.chg.toFixed(2)}%)</small></span><span style='color:${clr};font-weight:800'>${st}</span></div>`;
+    marketData['FX_IDC:EURUSD'] = { n:'EUR/USD', p:eurPrice, chg:0.14, d:5 };
+    const ethChg = cg['ethereum'].usd_24h_change||0;
+    marketData['FOREXCOM:SPXUSD'] = { n:'T100 (US Tech 100)', p:21480.00 + (ethChg*38.0), chg:ethChg, d:2 };
+    marketData['FX_IDC:GBPUSD'] = { n:'GBP/USD', p:eurPrice*0.86, chg:0.10, d:5 };
+    let out='';
+    for(let k of ['FOREXCOM:SPXUSD','OANDA:XAUUSD','FX_IDC:EURUSD','BITSTAMP:BTCUSD']){
+      const m=marketData[k]; const bull=m.chg>=0; const st=bull?'BULLISH':'BEARISH'; const clr=bull?'#ff4d4d':'#f43f5e';
+      out+=`<div class='row'><span><b style='color:#fff'>${m.n}</b><br><small style='color:#ff8080'>${m.p.toFixed(m.d)} (${bull?'+':''}${m.chg.toFixed(2)}%)</small></span><span style='color:${clr};font-weight:800'>${st}</span></div>`;
     }
-    document.getElementById('feedList').innerHTML = out;
-    document.getElementById('clock').innerText = new Date().toLocaleTimeString();
-    if (running && marketData[sel]) {
-      const active = marketData[sel];
-      const bull = active.chg >= 0;
-      const dir = bull ? 'BUY' : 'SELL';
-      const atr = active.p * 0.0035;
-      const sl = bull ? active.p - atr : active.p + atr;
-      const tp = bull ? active.p + (atr * 2) : active.p - (atr * 2);
-      document.getElementById('liveAlert').innerHTML =
-        `<b style='color:#ff4d4d'>👑 ${active.n} ${dir} SIGNAL ACTIVE</b><br>` +
-        `<span style='color:#e9d5ff'>Entry: <b>${active.p.toFixed(active.d)}</b> | SL: <b style='color:#f43f5e'>${sl.toFixed(active.d)}</b> | TP: <b style='color:#4ade80'>${tp.toFixed(active.d)}</b></span>`;
+    document.getElementById('feedList').innerHTML=out;
+    document.getElementById('clock').innerText=new Date().toLocaleTimeString();
+    if(running && marketData[sel]){
+      const active=marketData[sel]; const bull=active.chg>=0; const dir=bull?'BUY':'SELL'; const atr=active.p*0.0035;
+      const sl=bull?active.p-atr:active.p+atr; const tp=bull?active.p+(atr*2):active.p-(atr*2);
+      document.getElementById('liveAlert').innerHTML=`<b style='color:#ff4d4d'>👑 ${active.n} ${dir} SIGNAL ACTIVE</b><br><span style='color:#e9d5ff'>Entry: <b>${active.p.toFixed(active.d)}</b> | SL: <b style='color:#f43f5e'>${sl.toFixed(active.d)}</b> | TP: <b style='color:#4ade80'>${tp.toFixed(active.d)}</b></span>`;
     }
-  } catch (e) {
-    document.getElementById('feedList').innerHTML = `<div class='row'><span>Feed error: ${e.message}</span><span style='color:#f43f5e'>Retrying...</span></div>`;
-  }
+  } catch(e){ document.getElementById('feedList').innerHTML=`<div class='row'><span>Feed error: ${e.message}</span><span style='color:#f43f5e'>Retrying...</span></div>`; }
 }
-function loadChart(sym){
-  document.getElementById('tvChart').innerHTML='';
-  new TradingView.widget({autosize:true,symbol:sym,interval:"5",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",toolbar_bg:"#000",enable_publishing:false,container_id:"tvChart"});
-}
-function changeChart(v){
-  let txt = document.getElementById('assetSel').options[document.getElementById('assetSel').selectedIndex].text;
-  document.getElementById('chartName').innerText = txt;
-  loadChart(v);
-}
+function loadChart(sym){ document.getElementById('tvChart').innerHTML=''; new TradingView.widget({autosize:true,symbol:sym,interval:"5",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",toolbar_bg:"#000",enable_publishing:false,container_id:"tvChart"}); }
+function changeChart(v){ let txt=document.getElementById('assetSel').options[document.getElementById('assetSel').selectedIndex].text; document.getElementById('chartName').innerText=txt; loadChart(v); }
+document.addEventListener('DOMContentLoaded',()=>{ setPlan(plan); });
 </script>
 </body>
-</html>
 </html>
